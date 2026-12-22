@@ -27,7 +27,7 @@ function secondsToMinutesSeconds(seconds) {
 async function getSongs(folder) {
     currFolder = folder;
 
-    // ✅ SAFE: use songs.json instead of scraping folder
+    
     let res = await fetch(`/${folder}/songs.json`);
     songs = await res.json();
 
@@ -74,7 +74,7 @@ function playMusic(track, pause = false) {
 async function displayAlbums() {
     console.log("displaying albums")
 
-    // ✅ FIX: directly read JSON (no HTML parsing)
+    
     let a = await fetch(`/songs/albums.json`)
     let albums = await a.json();
 
@@ -167,7 +167,7 @@ async function loadAlbum(folder){
         </div>
     </div>`;
 
-    // ❗ SAFE: use JSON instead of directory scraping
+    
     let albumlist = await fetch(`/songs/${folder}/songs.json`);
     songs = await albumlist.json();
 
@@ -214,7 +214,7 @@ async function loadAlbum(folder){
         });
     });
 
-    // ✅ FIX: event listener ONCE (not inside loop)
+    
     setTimeout(() => {
         document.querySelectorAll(".list-items").forEach(e => {
             e.addEventListener("click", () => {

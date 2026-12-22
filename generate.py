@@ -42,4 +42,4 @@ for folder in os.listdir(SONGS_DIR):
 with open(os.path.join(SONGS_DIR, "albums.json"), "w", encoding="utf-8") as f:
     json.dump(albums, f, indent=2)
 
-print("✅ albums.json and songs.json generated successfully!")
+print(" albums.json and songs.json generated successfully!")
